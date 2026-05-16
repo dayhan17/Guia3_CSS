@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 2 – Texto en Columnas CSS3</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; background: #faf7f2; padding: 40px 20px; color: #2c2c2c; }
+    h1 { text-align: center; font-size: 2rem; margin-bottom: 8px; color: #1a1a2e; }
+    .subtitulo { text-align: center; color: #888; margin-bottom: 30px; font-size: .9rem; }
+    .texto-columnas {
+      column-count: 3;
+      column-gap: 40px;
+      column-rule: 1px solid #d4c5a9;
+      text-align: justify;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: .95rem;
+    }
+    .texto-columnas p { margin-bottom: 14px; }
+    @media (max-width: 600px) { .texto-columnas { column-count: 1; } }
+  </style>
+</head>
+<body>
+  <h1>El Diseño Web Moderno</h1>
+  <p class="subtitulo">Ejemplo de texto en 3 columnas usando column-count, column-gap y column-rule</p>
+  <div class="texto-columnas">
+    <p>CSS3 introdujo propiedades nativas para organizar texto en múltiples columnas, similar al diseño de revistas y periódicos. Esta técnica permite aprovechar el espacio horizontal en pantallas grandes, mejorando la lectura de contenido extenso.</p>
+    <p>La propiedad <strong>column-count</strong> define cuántas columnas tendrá el bloque de texto. El navegador divide automáticamente el contenido en partes iguales, distribuyéndolo de forma fluida sin necesidad de etiquetas adicionales.</p>
+    <p>Con <strong>column-gap</strong> controlamos el espacio entre columnas. Un valor de 30 a 40 píxeles es ideal para mantener la legibilidad sin que las columnas parezcan demasiado separadas o unidas entre sí.</p>
+    <p>La propiedad <strong>column-rule</strong> permite agregar una línea divisoria entre columnas, actuando como separador visual que facilita la lectura. Funciona igual que border: acepta grosor, estilo y color.</p>
+    <p>En diseño responsive, es recomendable reducir el número de columnas en pantallas pequeñas usando media queries, pasando de 3 columnas en escritorio a 1 columna en móviles para mantener la legibilidad.</p>
+  </div>
+</body>
+</html>

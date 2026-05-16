@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 4 – CSS Grid Moderno</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; min-height: 100vh; padding: 40px 20px; }
+    h1 { text-align: center; color: white; margin-bottom: 6px; }
+    .sub { text-align: center; color: #666; margin-bottom: 30px; font-size: .85rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 14px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .item {
+      border-radius: 14px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: white;
+      cursor: default;
+      transition: transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .item::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,.05);
+      opacity: 0; transition: opacity .3s;
+    }
+    .item:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    .item:hover::before { opacity: 1; }
+    .item span { font-size: 2.5rem; margin-bottom: 8px; }
+    .i1 { background: linear-gradient(135deg, #1a1a2e, #e94560); grid-column: span 2; }
+    .i2 { background: linear-gradient(135deg, #0f3460, #533483); }
+    .i3 { background: linear-gradient(135deg, #065f46, #10b981); }
+    .i4 { background: linear-gradient(135deg, #92400e, #f59e0b); grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <h1>CSS Grid Moderno</h1>
+  <p class="sub">grid-template-columns · grid-template-rows · column-span · gap</p>
+  <div class="grid">
+    <div class="item i1"><span>🧱</span>Grid Area Ancha (span 2)</div>
+    <div class="item i2"><span>📦</span>Celda Normal</div>
+    <div class="item i3"><span>🎨</span>Celda Normal</div>
+    <div class="item i4"><span>📐</span>Grid Area Ancha (span 2)</div>
+  </div>
+</body>
+</html>

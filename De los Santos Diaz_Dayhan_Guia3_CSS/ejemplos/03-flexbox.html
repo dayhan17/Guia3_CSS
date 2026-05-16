@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 3 – Flexbox Contenedor Práctico</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; padding: 40px 20px; }
+    h1 { text-align: center; margin-bottom: 6px; color: #1a1a2e; }
+    .sub { text-align: center; color: #888; margin-bottom: 30px; font-size: .85rem; }
+    .demo { background: white; border-radius: 14px; padding: 28px; max-width: 800px; margin: 0 auto 28px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .demo h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #999; margin-bottom: 14px; }
+    .flex-row    { display: flex; justify-content: space-around; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .flex-col    { display: flex; flex-direction: column; gap: 10px; }
+    .flex-end    { display: flex; justify-content: flex-end; gap: 15px; }
+    .flex-between{ display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .caja {
+      background: linear-gradient(135deg, #0f3460, #e94560);
+      color: white; padding: 20px 28px;
+      border-radius: 10px; font-weight: 700; text-align: center;
+      transition: transform .3s, box-shadow .3s; cursor: default;
+      min-width: 80px;
+    }
+    .caja:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(233,69,96,.35); }
+    .caja.verde { background: linear-gradient(135deg, #065f46, #10b981); }
+    .caja.naranja { background: linear-gradient(135deg, #92400e, #f59e0b); }
+  </style>
+</head>
+<body>
+  <h1>Flexbox – Contenedor Práctico</h1>
+  <p class="sub">flex-direction · justify-content · align-items · gap</p>
+
+  <div class="demo">
+    <h3>space-around + align-items: center (row)</h3>
+    <div class="flex-row">
+      <div class="caja">Box 1</div>
+      <div class="caja verde">Box 2</div>
+      <div class="caja naranja">Box 3</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h3>flex-direction: column</h3>
+    <div class="flex-col">
+      <div class="caja">Arriba</div>
+      <div class="caja verde">Centro</div>
+      <div class="caja naranja">Abajo</div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h3>justify-content: space-between</h3>
+    <div class="flex-between">
+      <div class="caja">Izquierda</div>
+      <div class="caja verde">Centro</div>
+      <div class="caja naranja">Derecha</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 1 – Layout Moderno Completo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+
+    .page {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "nav    main"
+        "nav    sidebar"
+        "footer footer";
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: auto 1fr auto auto;
+      min-height: 100vh;
+      gap: 0;
+    }
+
+    header {
+      grid-area: header;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    header h1 { font-size: 1.5rem; font-weight: 700; }
+    header p  { font-size: 0.85rem; opacity: .7; margin-top: 3px; }
+    .logo {
+      width: 45px; height: 45px; border-radius: 50%;
+      background: linear-gradient(135deg, #e94560, #0f3460);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 900; color: white; flex-shrink: 0;
+    }
+
+    nav {
+      grid-area: nav;
+      background: #0f3460;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    nav a {
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      padding: 12px 20px;
+      font-size: .9rem;
+      display: flex; align-items: center; gap: 10px;
+      transition: all .25s;
+      border-left: 3px solid transparent;
+    }
+    nav a:hover, nav a.active {
+      color: white;
+      background: rgba(255,255,255,.08);
+      border-left-color: #e94560;
+    }
+    nav .nav-label {
+      font-size: .7rem; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(255,255,255,.35);
+      padding: 16px 20px 6px;
+    }
+
+    main {
+      grid-area: main;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-title { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .card h3 { font-size: .95rem; font-weight: 700; color: #1a1a2e; }
+    .card p  { font-size: .82rem; color: #6b7280; margin-top: 5px; line-height: 1.5; }
+    .card .badge {
+      display: inline-block; margin-top: 12px;
+      font-size: .72rem; padding: 3px 10px;
+      border-radius: 20px; font-weight: 600;
+    }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-blue  { background: #dbeafe; color: #1e40af; }
+    .badge-orange{ background: #fef3c7; color: #92400e; }
+
+    .content-block {
+      background: white; border-radius: 12px;
+      padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .content-block p { font-size: .9rem; color: #374151; line-height: 1.7; }
+
+    aside {
+      grid-area: sidebar;
+      padding: 0 28px 28px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .widget {
+      background: white; border-radius: 12px;
+      padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .widget h4 { font-size: .85rem; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; }
+    .progress-item { margin-bottom: 10px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .8rem; color: #6b7280; margin-bottom: 4px; }
+    .progress-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+
+    footer {
+      grid-area: footer;
+      background: #1a1a2e;
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 14px;
+      font-size: .8rem;
+    }
+
+    @media (max-width: 768px) {
+      .page {
+        grid-template-areas:
+          "header"
+          "nav"
+          "main"
+          "sidebar"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      nav { flex-direction: row; flex-wrap: wrap; padding: 10px; }
+      nav a { padding: 8px 12px; font-size: .8rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="logo">W</div>
+    <div>
+      <h1>WebStudio Pro</h1>
+      <p>Panel de control · Dashboard</p>
+    </div>
+  </header>
+
+  <nav>
+    <span class="nav-label">Principal</span>
+    <a href="#" class="active">🏠 Inicio</a>
+    <a href="#">📊 Proyectos</a>
+    <a href="#">🎨 Diseño</a>
+    <span class="nav-label">Configuración</span>
+    <a href="#">⚙️ Ajustes</a>
+    <a href="#">👤 Perfil</a>
+  </nav>
+
+  <main>
+    <div>
+      <p class="section-title">Resumen de módulos CSS</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📐</div>
+        <h3>Layout y Columnas</h3>
+        <p>Estructura visual de la interfaz con métodos modernos de organización.</p>
+        <span class="badge badge-green">Completado</span>
+      </div>
+      <div class="card">
+        <div class="icon">📦</div>
+        <h3>Flexbox</h3>
+        <p>Distribución flexible de elementos en una dimensión con alineación precisa.</p>
+        <span class="badge badge-blue">En progreso</span>
+      </div>
+      <div class="card">
+        <div class="icon">🧱</div>
+        <h3>CSS Grid</h3>
+        <p>Sistema bidimensional para layouts complejos de filas y columnas.</p>
+        <span class="badge badge-orange">Pendiente</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <p class="section-title" style="margin-bottom:10px">¿Qué es un Layout Moderno?</p>
+      <p>Un layout moderno utiliza CSS Grid para la estructura global de la página y Flexbox para alinear componentes internos. Esta combinación permite crear interfaces complejas, responsive y de alto rendimiento. El Layout define cómo header, nav, main, sidebar y footer se organizan en pantalla, adaptándose a cualquier tamaño de dispositivo mediante media queries.</p>
+    </div>
+  </main>
+
+  <aside>
+    <div class="widget">
+      <h4>📈 Progreso del módulo</h4>
+      <div class="progress-item">
+        <div class="progress-label"><span>Layout</span><span>100%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%;background:#10b981"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Flexbox</span><span>75%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%;background:#3b82f6"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Grid</span><span>50%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:50%;background:#f59e0b"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Responsive</span><span>30%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:30%;background:#e94560"></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    © 2026 WebStudio Pro — Actividad Evaluativa Guía 3 CSS · Layout Moderno
+  </footer>
+
+</div>
+</body>
+</html>
